@@ -1,12 +1,3 @@
-serverExample/
-├── server.py       # Flask server to receive wake requests
-├── wake_pc.sh      # Example shell script to send WoL magic packet
-└── README.md       # Instructions for setting up the server
-
----
-
-# serverExample/README.md
-
 ## Setup
 
 1. Set the `TOKEN` in `server.py` to match the token in your Android app.
