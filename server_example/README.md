@@ -14,7 +14,7 @@ chmod +x wake_pc.sh
 python3 server.py
 ```
 
-5. Ensure your firewall allows incoming connections on port 8080 if you want devices outside the server host to send requests. Or set your own port.
+1. Ensure your firewall allows incoming connections on port 8080 (or your chosen port) if you want devices outside the server host to send requests.
 
 ## Notes
 
