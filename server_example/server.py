@@ -64,7 +64,7 @@ def systemctl(action):
 def idle_watcher():
     global idle_since
     while True:
-        time.sleep(60)
+        time.sleep(10 if idle_since else 60)
         try:
             if unit_state() != "active":
                 idle_since = None
