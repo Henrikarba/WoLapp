@@ -42,7 +42,7 @@ For logs it must be in the `adm` or `systemd-journal` group.
 
 `/palworld/info` and the save-on-stop need the REST API on. In `PalWorldSettings.ini` set `RESTAPIEnabled=True`, `RESTAPIPort=8212` and an `AdminPassword`, then copy that password into `PALWORLD_ADMIN_PASSWORD`. Edit the ini while the server is stopped. Keep port 8212 closed to the outside.
 
-With `IDLE_SHUTDOWN_SEC` set (default 300), the relay saves and stops Palworld once nobody has been online that long. Needs the REST API and the sudo rule.
+With `IDLE_SHUTDOWN_SEC` set (default 60), the relay saves and stops Palworld once nobody has been online that long. The first `STARTUP_GRACE_SEC` (300) after a start don't count. Needs the REST API and the sudo rule.
 
 ## Notes
 

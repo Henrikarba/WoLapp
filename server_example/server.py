@@ -12,7 +12,8 @@ PALWORLD_UNIT = "palworld"
 # PalWorldSettings.ini: RESTAPIEnabled=True, RESTAPIPort, AdminPassword
 PALWORLD_API = "http://127.0.0.1:8212/v1/api"
 PALWORLD_ADMIN_PASSWORD = "PUT_PALWORLD_ADMIN_PASSWORD_HERE"
-IDLE_SHUTDOWN_SEC = 300  # 0 = off
+IDLE_SHUTDOWN_SEC = 60  # 0 = off
+STARTUP_GRACE_SEC = 300
 
 app = Flask(__name__)
 idle_since = None
@@ -68,7 +69,8 @@ def idle_watcher():
             if unit_state() != "active":
                 idle_since = None
                 continue
-            if pal_api("metrics")["currentplayernum"] > 0:
+            m = pal_api("metrics")
+            if m["currentplayernum"] > 0 or m["uptime"] < STARTUP_GRACE_SEC:
                 idle_since = None
                 continue
             idle_since = idle_since or time.time()
