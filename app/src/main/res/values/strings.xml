@@ -2,4 +2,7 @@
 <resources>
     <string name="app_name">Wake</string>
     <string name="settings">Settings</string>
+    <string name="palworld">Palworld</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
 </resources>

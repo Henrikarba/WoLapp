@@ -25,6 +25,10 @@
             android:name=".SettingsActivity"
             android:parentActivityName=".MainActivity" />
 
+        <activity
+            android:name=".PalworldActivity"
+            android:parentActivityName=".MainActivity" />
+
     </application>
 
 </manifest>

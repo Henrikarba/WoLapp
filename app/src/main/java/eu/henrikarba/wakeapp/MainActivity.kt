@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        setupSystemBars()
 
         securePrefs = SecurePreferences(this)
         networkHelper = NetworkHelper()
@@ -47,6 +48,10 @@ class MainActivity : AppCompatActivity() {
         return when (item.itemId) {
             R.id.action_settings -> {
                 startActivity(Intent(this, SettingsActivity::class.java))
+                true
+            }
+            R.id.action_palworld -> {
+                startActivity(Intent(this, PalworldActivity::class.java))
                 true
             }
             else -> super.onOptionsItemSelected(item)
